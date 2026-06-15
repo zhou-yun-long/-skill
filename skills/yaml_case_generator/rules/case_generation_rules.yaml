@@ -1,0 +1,53 @@
+priority_rules:
+  P0:
+    keywords:
+      - health
+      - login/password
+      - refresh
+      - sessions
+      - user/me
+      - /me
+  P1:
+    keywords:
+      - register
+      - password/set
+      - password/reset
+      - password/change
+      - bind
+      - code/send
+      - captcha
+  P2:
+    keywords:
+      - wechat
+      - google
+      - apple
+      - deactivate
+      - delete
+
+default_asserts:
+  - type: status_code
+    expected: 200
+
+unified_response_assert:
+  type: json_equals
+  path: $.code
+  expected: 0
+
+risk_keywords:
+  - deactivate
+  - delete
+  - remove
+  - cancel-account
+  - delete-account
+  - 注销
+  - 删除
+
+third_party_keywords:
+  - wechat
+  - weixin
+  - google
+  - apple
+  - oauth
+  - sso
+  - 三方
+  - 第三方

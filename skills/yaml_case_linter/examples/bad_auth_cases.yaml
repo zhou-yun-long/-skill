@@ -1,0 +1,30 @@
+- id: AUTH-BAD-001
+  name: 密码登录成功
+  module: auth
+  priority: P0
+  type: single
+  enabled: true
+  request:
+    method: POST
+    path: /auth/login/password
+    headers:
+      Content-Type: application/json
+    json:
+      identifier: ${unknown_user}
+      password: ${accounts.registered_user.password}
+  asserts:
+    - type: json_exists
+      path: $.data.accessToken
+
+- id: AUTH-BAD-001
+  name: 注销账号
+  module: auth
+  priority: P2
+  type: single
+  enabled: true
+  needs_contract: false
+  request:
+    method: DELETE
+    path: /api/account/deactivate
+    headers: {}
+  asserts: []

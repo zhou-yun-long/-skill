@@ -1,0 +1,153 @@
+rules:
+  missing_summary:
+    severity: Low
+    issue_type: 接口说明缺失
+    description: 接口 summary 为空，接口用途不清晰
+    impact: 影响接口清单可读性和用例名称生成
+    question: 请补充接口 summary 或 description
+    suggestion: 在 OpenAPI 注解中补充接口说明
+
+  missing_operation_id:
+    severity: Low
+    issue_type: operationId 缺失
+    description: operationId 为空，自动化用例命名不稳定
+    impact: 影响用例 ID、方法名和报告定位
+    question: 请补充稳定且唯一的 operationId
+    suggestion: 使用模块加动作的命名方式，例如 authLoginByPassword
+
+  empty_request_dto:
+    severity: High
+    issue_type: 请求 DTO 缺失
+    description: 请求 DTO 为空或缺少 properties，无法确认接口真实请求体
+    impact: 无法稳定生成请求参数和 YAML 用例
+    question: 请补充该接口请求体字段、字段类型、是否必填、description 和示例值
+    suggestion: 在 Swagger DTO 中补齐字段注解和 required 规则
+
+  empty_response_dto:
+    severity: Medium
+    issue_type: 响应 DTO 缺失
+    description: 响应 DTO 为空或缺少 properties，无法确认响应结构
+    impact: 无法生成稳定断言，失败时难以定位契约变更
+    question: 请确认成功响应 data 字段结构及失败响应格式
+    suggestion: 补齐 response schema 或提供接口响应示例
+
+  missing_error_response:
+    severity: Medium
+    issue_type: 错误响应缺失
+    description: 接口仅定义成功响应，未定义错误响应
+    impact: 负向用例无法准确断言错误码和错误消息
+    question: 请确认参数错误、未登录、权限不足、业务失败时的响应格式和业务 code
+    suggestion: 补充 400/401/403/500 或统一错误响应模型
+
+  missing_bearer_auth:
+    severity: High
+    issue_type: 鉴权规则不清楚
+    description: 敏感接口未声明 bearer 鉴权
+    impact: 自动化无法判断是否需要登录态、Token 续期或权限准备
+    question: 请确认该接口是否需要 bearer Token，以及未登录/无权限时返回什么
+    suggestion: 在 OpenAPI security 中声明 bearerAuth，或明确说明公开访问
+
+  incomplete_field_contract:
+    severity: Medium
+    issue_type: 字段契约不完整
+    description: 参数或 DTO 字段缺少 type、description 或 required 规则
+    impact: 测试数据生成和断言规则不稳定
+    question: 请补充字段类型、含义、是否必填、枚举值和示例值
+    suggestion: 补齐 DTO 字段注解、参数 description 和 required 规则
+
+  password_contract:
+    severity: High
+    issue_type: 密码规则不明确
+    keywords:
+      - password
+      - pwd
+      - 密码
+      - reset
+      - change
+      - set-password
+    description: 密码类接口未明确是否需要加密传输
+    impact: 不确认加密规则会导致登录、设置密码、重置密码、修改密码自动化失败
+    question: 请确认 password/newPassword 是否需要 AES 加密，以及 key、iv、mode、padding
+    suggestion: 提供前端加密函数或测试环境明文调用规则
+
+  code_contract:
+    severity: High
+    issue_type: 验证码策略不明确
+    keywords:
+      - captcha
+      - code
+      - verifyCode
+      - verification-code
+      - smsCode
+      - imageCode
+      - 验证码
+      - 校验码
+    description: 验证码类接口未明确测试环境验证码获取方式
+    impact: 验证码不可控会导致注册、验证码登录、重置密码、注销账号用例不稳定
+    question: 请确认测试环境是否支持固定验证码、查库、mock 或测试验证码接口
+    suggestion: 推荐提供测试环境固定验证码或验证码查询接口
+
+  third_party_login:
+    severity: Medium
+    issue_type: 三方登录测试策略缺失
+    keywords:
+      - wechat
+      - weixin
+      - google
+      - apple
+      - oauth
+      - sso
+      - third
+      - social
+      - 微信
+      - 三方
+      - 第三方
+    description: 三方登录接口缺少 mock code/token 策略
+    impact: 真实扫码或真实授权流程不适合接口自动化稳定执行
+    question: 请确认测试环境是否支持微信/Google/Apple mock 登录，以及未绑定手机号或邮箱时返回什么
+    suggestion: 提供 mock code/token 或测试专用三方登录接口
+
+  token_session_contract:
+    severity: High
+    issue_type: Token/Session 规则不明确
+    keywords:
+      - token
+      - refresh
+      - session
+      - sessions
+      - accessToken
+      - refreshToken
+      - 会话
+      - 令牌
+    description: Token 或 Session 接口缺少有效期、刷新和失效规则
+    impact: 登录态准备、续期、退出登录和多端登录断言不稳定
+    question: 请确认 accessToken/refreshToken 有效期、刷新后旧 Token 是否失效、多端 Session 规则
+    suggestion: 补充 Token 生命周期和 Session 失效规则
+
+  deactivate_risk:
+    severity: High
+    issue_type: 高风险接口
+    keywords:
+      - deactivate
+      - delete-account
+      - cancel-account
+      - close-account
+      - 注销
+      - 注销账号
+      - 销户
+    description: 账号注销接口属于高风险接口
+    impact: 误执行可能导致测试账号不可恢复，影响后续自动化任务
+    question: 请确认是否允许自动化执行，是否需要专用账号，是否可恢复，是否需要独立任务执行
+    suggestion: 仅在测试环境使用专用账号执行，并与普通回归任务隔离
+
+  delete_risk:
+    severity: Medium
+    issue_type: 删除接口风险
+    keywords:
+      - delete
+      - remove
+      - 删除
+    description: 删除类接口需要明确数据清理和恢复策略
+    impact: 可能污染测试环境或影响其他用例
+    question: 请确认删除接口是否软删除，自动化执行后如何恢复或清理
+    suggestion: 使用测试数据工厂创建临时数据，执行后清理

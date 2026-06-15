@@ -1,0 +1,84 @@
+allowed_methods:
+  - GET
+  - POST
+  - PUT
+  - PATCH
+  - DELETE
+
+allowed_priorities:
+  - P0
+  - P1
+  - P2
+  - P3
+
+allowed_types:
+  - single
+  - flow
+
+path_prefix: /api/
+
+known_variable_roots:
+  - accounts
+  - global
+  - env
+  - test_code
+  - faker
+  - data
+
+known_variables:
+  - accessToken
+  - refreshToken
+  - sessionId
+  - resetToken
+  - changeToken
+  - deactivateToken
+  - createdId
+
+auth_keywords:
+  - /me
+  - profile
+  - session
+  - sessions
+  - refresh
+  - bind
+  - unbind
+  - password/change
+  - password/set
+  - deactivate
+  - account
+  - user
+  - order
+  - payment
+  - project
+  - scene
+  - 账号
+  - 用户
+  - 会话
+
+public_keywords:
+  - login
+  - register
+  - captcha
+  - code/send
+  - verifycode
+  - 验证码
+  - 注册
+  - 登录
+
+risk_keywords:
+  - delete
+  - remove
+  - deactivate
+  - cancel-account
+  - delete-account
+  - 注销
+  - 删除
+
+login_keywords:
+  - login
+  - 登录
+
+refresh_keywords:
+  - refresh
+  - refreshToken
+  - 刷新

@@ -1,0 +1,67 @@
+contracts:
+  LoginPasswordDto:
+    fields:
+      identifier:
+        type: string
+        required: true
+        example: "${accounts.registered_user.identifier}"
+      password:
+        type: string
+        required: true
+        example: "${accounts.registered_user.password}"
+
+  RefreshTokenDto:
+    fields:
+      refreshToken:
+        type: string
+        required: true
+        example: "${refreshToken}"
+
+  LoginCodeDto:
+    fields:
+      identifier:
+        type: string
+        required: true
+        example: "${accounts.registered_user.identifier}"
+      code:
+        type: string
+        required: true
+        example: "${test_code.login}"
+
+  BindIdentifierDto:
+    fields:
+      identifier:
+        type: string
+        required: true
+        example: "${accounts.unbound_phone.identifier}"
+      code:
+        type: string
+        required: true
+        example: "${test_code.bind}"
+
+  VerifyResetCodeDto:
+    fields:
+      identifier:
+        type: string
+        required: true
+        example: "${accounts.registered_user.identifier}"
+      code:
+        type: string
+        required: true
+        example: "${test_code.reset_password}"
+
+  ResetPasswordDto:
+    fields:
+      resetToken:
+        type: string
+        required: true
+        example: "${resetToken}"
+      newPassword:
+        type: string
+        required: true
+        example: "${accounts.registered_user.new_password}"
+
+global:
+  success_code_path: "$.code"
+  success_code_value: 0
+  token_header_template: "Bearer ${accessToken}"

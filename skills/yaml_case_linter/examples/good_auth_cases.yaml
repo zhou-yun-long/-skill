@@ -1,0 +1,44 @@
+- id: AUTH-LOGIN-PASSWORD-001
+  name: 密码登录成功
+  module: auth
+  priority: P0
+  type: single
+  enabled: true
+  needs_contract: false
+  request:
+    method: POST
+    path: /api/auth/login/password
+    headers:
+      Content-Type: application/json
+    json:
+      identifier: ${accounts.registered_user.identifier}
+      password: ${accounts.registered_user.password}
+  asserts:
+    - type: status_code
+      expected: 200
+    - type: json_exists
+      path: $.data.accessToken
+    - type: json_exists
+      path: $.data.refreshToken
+  extract:
+    accessToken: $.data.accessToken
+    refreshToken: $.data.refreshToken
+    sessionId: $.data.sessionId
+
+- id: AUTH-USER-ME-001
+  name: 获取当前用户信息成功
+  module: auth
+  priority: P0
+  type: single
+  enabled: true
+  needs_contract: false
+  request:
+    method: GET
+    path: /api/user/me
+    headers:
+      Authorization: Bearer ${accessToken}
+  asserts:
+    - type: status_code
+      expected: 200
+    - type: json_exists
+      path: $.data.id
